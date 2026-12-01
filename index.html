@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angam Vettu Game</title>
+<meta name="description" content="Angam Vettu (അങ്കം വെട്ട്): the traditional Kerala moss-stalk battle game, by ATHLAAYA - Digital Products and Services.">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1e6; --card: #ffffff; --text: #1d2a1a; --muted: #56634f;
+    --accent: #2f6b2a; --gold: #a86a12; --line: #e0d9c4; --hero-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1910; --card: #152318; --text: #e6efe0; --muted: #a6b79e;
+      --accent: #8be36a; --gold: #ffc94a; --line: #263828;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1910; --card: #152318; --text: #e6efe0; --muted: #a6b79e;
+    --accent: #8be36a; --gold: #ffc94a; --line: #263828;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Inter", "Noto Sans Malayalam", system-ui, sans-serif; }
+  [lang="ml"], .ml { font-family: "Noto Sans Malayalam", "Inter", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 0 16px 56px; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 3px; }
+  .switch button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+  .hero { position: relative; border-radius: 22px; overflow: hidden; min-height: 360px; display: flex; align-items: flex-end; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.82) 100%); }
+  .hero .copy { position: relative; padding: 24px; color: var(--hero-ink); }
+  .hero h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; }
+  .hero h1 .ml { display: block; font-size: .8em; color: #ffd76a; }
+  .hero p { margin: 8px 0 0; max-width: 560px; color: #e4f0dc; }
+  .badge {
+    display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px;
+    background: #ffc94a; color: #3e2410; font-weight: 800; font-size: .9rem;
+  }
+
+  h2 { font-size: 1.45rem; margin: 40px 0 12px; color: var(--accent); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--gold); }
+  .card p { margin: 0; color: var(--text); }
+  .num {
+    display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--bg); font-weight: 800; font-size: .9rem; margin-right: 8px;
+  }
+  .rivals { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .rivals li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  .rivals b { display: block; }
+  .rivals span { color: var(--muted); font-size: .92rem; }
+  .level { float: right; font-size: .78rem; font-weight: 700; color: var(--gold); }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  footer a { color: var(--accent); font-weight: 600; }
+
+  /* Language switch: show one language at a time */
+  body[data-lang="en"] [data-l="ml"], body[data-lang="ml"] [data-l="en"] { display: none !important; }
+  @media (max-width: 480px) { .hero { min-height: 420px; } .hero .copy { padding: 18px; } }
+</style>
+</head>
+<body data-lang="en">
+<main>
+  <div class="topbar">
+    <div class="brand"><img src="images/icon.png" alt=""><span>ATHLAAYA</span></div>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">English</button>
+      <button type="button" data-set="ml" aria-pressed="false" lang="ml">മലയാളം</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <img src="images/moss-stalks.png" alt="Moss stalks with spore capsules held between fingers, in front of a Kerala paddy field and coconut palms">
+    <div class="shade"></div>
+    <div class="copy">
+      <h1>Angam Vettu <span class="ml" lang="ml">അങ്കം വെട്ട്</span></h1>
+      <p data-l="en">The traditional Kerala moss-stalk battle game. Hook your thandu with your rival's, pull with steady fingers, and snap their stalk at the neck.</p>
+      <p data-l="ml" lang="ml">കേരളത്തിലെ പരമ്പരാഗത പായൽത്തണ്ട് പോരാട്ടം. നിങ്ങളുടെ തണ്ട് എതിരാളിയുടേതുമായി കൊളുത്തി, വിരലുകൾ പതറാതെ വലിച്ച്, അവരുടെ തണ്ടിന്റെ കഴുത്ത് ഒടിക്കൂ.</p>
+      <span class="badge" data-l="en">Coming soon on Google Play</span>
+      <span class="badge" data-l="ml" lang="ml">ഉടൻ Google Play-യിൽ</span>
+    </div>
+  </section>
+
+  <h2 data-l="en">The heritage of the game</h2>
+  <h2 data-l="ml" lang="ml">കളിയുടെ ചരിത്രം</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="num">1</span><span data-l="en">The Monsoons &amp; Village Walls</span><span data-l="ml" lang="ml">മഴക്കാലവും മതിൽക്കൂട്ടവും</span></h3>
+      <p data-l="en">When the monsoon rains sweep across Kerala, old laterite walls and wooden fences become blanketed in emerald moss. From these moss cushions sprout slender sporophyte stalks crowned with glossy spore capsules, the favourite natural toys of rural children.</p>
+      <p data-l="ml" lang="ml">ഇടവപ്പാതിയും തുലാവർഷവും പെയ്തൊഴിയുമ്പോൾ കേരളത്തിലെ പഴയ വെട്ടുകല്ല് മതിലുകളിലും വേലികളിലും പച്ചപ്പരവതാനി പോലെ പായൽ നിറയും. ഇതിനിടയിൽ നിന്നും നേർത്ത ചെമ്പൻ തണ്ടുകൾ നീണ്ടു വരും. തലപ്പത്ത് വിത്തുസഞ്ചിയുള്ള ഈ തണ്ടുകൾ കുട്ടികൾക്ക് കളിത്തോഴരായിരുന്നു.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span><span data-l="en">The Hunt for Champion Stalks</span><span data-l="ml" lang="ml">തണ്ടെടുക്കൽ സൂത്രങ്ങൾ</span></h3>
+      <p data-l="en">Not every stalk is fit for battle. Young green stalks are too supple and break easily, so savvy kids look for weathered, dark reddish-brown stalks with firm capsules. Hardened by sun and rain, these "Ancient Champions" are the strongest of all.</p>
+      <p data-l="ml" lang="ml">ഏതു തണ്ടും അങ്കത്തിന് കൊള്ളില്ല! ഇളം പച്ചത്തണ്ടുകൾ വേഗത്തിൽ ഒടിഞ്ഞുപോകും. അതിനാൽ കുട്ടികൾ അന്വേഷിക്കുന്നത് മൂത്തു പഴുത്ത ചെമ്പൻ തണ്ടുകൾക്കും കടും ചുവപ്പൻ തലകൾക്കുമാണ്. കാറ്റും വെയിലുമേറ്റ് പാകപ്പെട്ട അത്തരം തണ്ടുകൾക്കാണ് കൂടുതൽ ബലം.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span><span data-l="en">The Rules of the Duel</span><span data-l="ml" lang="ml">പോരാട്ട നിയമം</span></h3>
+      <p data-l="en">Two players hook their spore capsules together like interlocking links. With steady fingers, each pulls backwards, building up the tension. Whichever stalk snaps at the neck loses, and the surviving stalk moves on to face the next challenger.</p>
+      <p data-l="ml" lang="ml">രണ്ടു കളിക്കാർ തങ്ങളുടെ തണ്ടുകളുടെ തലകൾ പരസ്പരം കൊളുത്തിപ്പിടിക്കുന്നു. ശേഷം സാവധാനം വിരലുകൾ പിന്നിലേക്ക് വലിച്ച് ബലം നൽകും. ഏതു തണ്ടിന്റെ കഴുത്താണോ ഒടിയുന്നത്, അവൻ തോൽക്കും! ജയിച്ച തണ്ട് അടുത്ത എതിരാളിയോടും പോരാടും.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">4</span><span data-l="en">A Digital Revival</span><span data-l="ml" lang="ml">ആധുനിക ഡിജിറ്റൽ പുനരാവിഷ്കാരം</span></h3>
+      <p data-l="en">In an era of screens, this cherished village pastime was fading from memory. Angam Vettu brings it back as a physics-based, nostalgic mobile game for every generation.</p>
+      <p data-l="ml" lang="ml">സ്മാർട്ട്‌ഫോണുകളുടെ കാലത്ത് മറവിയിലേക്ക് മാഞ്ഞുപോയ ഈ മനോഹര ഗ്രാമീണ വിനോദത്തെ ഭൗതികശാസ്ത്രത്തിന്റെ കൃത്യതയോടെയും പരമ്പരാഗത തനിമയോടെയും പുനരുജ്ജീവിപ്പിക്കുന്നതാണ് "അങ്കം വെട്ട്".</p>
+    </div>
+  </div>
+
+  <h2 data-l="en">Ways to play</h2>
+  <h2 data-l="ml" lang="ml">കളിക്കാനുള്ള വഴികൾ</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 data-l="en">Last Stalk Standing</h3><h3 data-l="ml" lang="ml">ടൂർണമെന്റ്</h3>
+      <p data-l="en">An elimination tournament. Your stalks carry their battle damage from round to round until one side runs out.</p>
+      <p data-l="ml" lang="ml">ഒന്നൊന്നായി എതിരാളികളെ തോൽപ്പിക്കുന്ന ടൂർണമെന്റ്. ഓരോ റൗണ്ടിലെയും കേടുപാടുകൾ തണ്ടുകൾ അടുത്ത റൗണ്ടിലേക്കും കൊണ്ടുപോകും.</p>
+    </div>
+    <div class="card">
+      <h3 data-l="en">Quick Battle</h3><h3 data-l="ml" lang="ml">പെട്ടെന്നുള്ള പോരാട്ടം</h3>
+      <p data-l="en">A fast one-on-one duel against the computer, with an instant rematch.</p>
+      <p data-l="ml" lang="ml">കമ്പ്യൂട്ടറുമായി ഒറ്റയ്ക്കൊറ്റയ്ക്ക് ഒരു വേഗ പോരാട്ടം; ഉടൻ വീണ്ടും കളിക്കാം.</p>
+    </div>
+    <div class="card">
+      <h3 data-l="en">Village Challenge</h3><h3 data-l="ml" lang="ml">നാട്ടുപോരാട്ടം</h3>
+      <p data-l="en">Beat five village rivals, one after another, and win their prized stalks.</p>
+      <p data-l="ml" lang="ml">നാട്ടിലെ അഞ്ച് എതിരാളികളെ ഒന്നൊന്നായി തോൽപ്പിച്ച് അവരുടെ വിലപ്പെട്ട തണ്ടുകൾ സ്വന്തമാക്കൂ.</p>
+    </div>
+    <div class="card">
+      <h3 data-l="en">Two Players</h3><h3 data-l="ml" lang="ml">രണ്ട് കളിക്കാർ</h3>
+      <p data-l="en">Pass the phone and battle a friend on the same device.</p>
+      <p data-l="ml" lang="ml">ഒരേ ഫോണിൽ കൂട്ടുകാരനുമായി മാറിമാറി കളിക്കാം.</p>
+    </div>
+  </div>
+
+  <h2 data-l="en">The village rivals</h2>
+  <h2 data-l="ml" lang="ml">നാട്ടിലെ എതിരാളികൾ</h2>
+  <ul class="rivals">
+    <li><span class="level" data-l="en">Beginner</span><span class="level" data-l="ml" lang="ml">തുടക്കക്കാരൻ</span>
+      <b data-l="en">Appu, the Fence Boy</b><b data-l="ml" lang="ml">അപ്പു (മതിലിലെ വിരുതൻ)</b>
+      <span data-l="en">"I know which moss patch has the bendiest stalks!"</span><span data-l="ml" lang="ml">"ഏതു പായലിലാണ് നല്ല വളയുന്ന തണ്ടുകളെന്ന് എനിക്കറിയാം!"</span></li>
+    <li><span class="level" data-l="en">Beginner+</span><span class="level" data-l="ml" lang="ml">തുടക്കക്കാരൻ+</span>
+      <b data-l="en">Unni, the Moss Hunter</b><b data-l="ml" lang="ml">ഉണ്ണി (പായൽ വേട്ടക്കാരൻ)</b>
+      <span data-l="en">"I climbed the old well wall right after the morning rain."</span><span data-l="ml" lang="ml">"രാവിലത്തെ മഴ തോർന്നപ്പോഴേ ഞാൻ പഴയ കിണറ്റുമതിലിൽ കയറി."</span></li>
+    <li><span class="level" data-l="en">Intermediate</span><span class="level" data-l="ml" lang="ml">ഇടത്തരം</span>
+      <b data-l="en">Kuttan, the Canal Master</b><b data-l="ml" lang="ml">കുട്ടൻ (തോട്ടുമാസ്റ്റർ)</b>
+      <span data-l="en">"Steady hands. You can't rush a real pull!"</span><span data-l="ml" lang="ml">"കൈ പതറരുത്. ശരിക്കുള്ള വലി ധൃതിയിൽ പറ്റില്ല!"</span></li>
+    <li><span class="level" data-l="en">Intermediate+</span><span class="level" data-l="ml" lang="ml">ഇടത്തരം+</span>
+      <b data-l="en">Malini Chechi, the Village Champion</b><b data-l="ml" lang="ml">മാലിനി ചേച്ചി (നാട്ടിലെ ചാമ്പ്യൻ)</b>
+      <span data-l="en">"Nobody beats my seasoned boundary-wall collection!"</span><span data-l="ml" lang="ml">"എന്റെ പഴക്കമുള്ള മതിൽത്തണ്ടുകളെ ആരും തോൽപ്പിക്കില്ല!"</span></li>
+    <li><span class="level" data-l="en">Expert</span><span class="level" data-l="ml" lang="ml">വിദഗ്ധൻ</span>
+      <b data-l="en">Kunjachan Asan, the Veteran</b><b data-l="ml" lang="ml">കുഞ്ഞച്ചൻ ആശാൻ (പഴയ കളിക്കാരൻ)</b>
+      <span data-l="en">"I have been playing Angam Vettu since fifty monsoons ago."</span><span data-l="ml" lang="ml">"അമ്പതു മഴക്കാലം മുമ്പേ ഞാൻ അങ്കം വെട്ട് കളിച്ചു തുടങ്ങിയതാണ്."</span></li>
+  </ul>
+
+  <footer>
+    <span>© 2026 ATHLAAYA - Digital Products and Services</span>
+    <span><a href="privacy-policy.html" data-l="en">Privacy Policy</a><a href="privacy-policy.html#ml" data-l="ml" lang="ml">സ്വകാര്യതാ നയം</a> · <a href="mailto:athlaayatools@gmail.com">athlaayatools@gmail.com</a></span>
+  </footer>
+</main>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.switch button');
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
+      try { localStorage.setItem('angamvettu-lang', lang); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+    var saved = null;
+    try { saved = localStorage.getItem('angamvettu-lang'); } catch (e) {}
+    if (saved === 'en' || saved === 'ml') setLang(saved);
+  })();
+</script>
+</body>
+</html>
